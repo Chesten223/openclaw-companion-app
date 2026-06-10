@@ -1,0 +1,412 @@
+/* 角色容器 */
+.character-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 角色主体 */
+.character-body {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.character-body:active {
+  transform: scale(0.95);
+}
+
+/* 角色身体形状 */
+.character-shape {
+  width: 120px;
+  height: 140px;
+  background: linear-gradient(135deg, #ffb3d9 0%, #ffe6f2 50%, #d4f0f0 100%);
+  border-radius: 50% 50% 45% 45%;
+  position: relative;
+  box-shadow: 
+    0 8px 20px rgba(255, 182, 217, 0.3),
+    inset 0 -10px 20px rgba(255, 255, 255, 0.5),
+    inset 0 10px 20px rgba(255, 255, 255, 0.3);
+  animation: breathe 3s ease-in-out infinite;
+}
+
+/* 呼吸动画 */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.02) translateY(-2px);
+  }
+}
+
+/* 轻微晃动 */
+@keyframes wobble {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(2deg);
+  }
+  75% {
+    transform: rotate(-2deg);
+  }
+}
+
+/* 眼睛容器 */
+.eyes-container {
+  position: absolute;
+  top: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 25px;
+}
+
+/* 单个眼睛 */
+.eye {
+  width: 20px;
+  height: 26px;
+  background: #333;
+  border-radius: 50%;
+  position: relative;
+  animation: wobble 4s ease-in-out infinite;
+}
+
+/* 眼睛高光 */
+.eye::before {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  top: 6px;
+  left: 6px;
+}
+
+.eye::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  top: 12px;
+  left: 3px;
+}
+
+/* 眨眼动画 */
+.eye.blinking {
+  animation: blink 0.15s ease-in-out;
+}
+
+@keyframes blink {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* 睡眠状态的闭眼 */
+.eye.sleeping {
+  height: 3px;
+  border-radius: 10px;
+  top: 50%;
+}
+
+/* 嘴巴 */
+.mouth {
+  position: absolute;
+  top: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 10px;
+  background: #ff9eb5;
+  border-radius: 0 0 20px 20px;
+  transition: all 0.3s ease;
+}
+
+/* 开心的嘴巴 */
+.mouth.happy {
+  width: 30px;
+  height: 15px;
+  background: #ff7eb3;
+}
+
+/* 兴奋的嘴巴 */
+.mouth.excited {
+  width: 35px;
+  height: 18px;
+  background: #ff5c8d;
+}
+
+/* 睡眠状态的嘴巴 */
+.mouth.sleeping {
+  width: 15px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* 腮红 */
+.blush {
+  position: absolute;
+  top: 70px;
+  width: 25px;
+  height: 12px;
+  background: rgba(255, 150, 180, 0.4);
+  border-radius: 50%;
+  filter: blur(3px);
+}
+
+.blush.left {
+  left: 15px;
+}
+
+.blush.right {
+  right: 15px;
+}
+
+/* Idle 状态动画 */
+.character-body.idle .character-shape {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+/* Happy 状态动画 */
+.character-body.happy .character-shape {
+  animation: bounce 0.6s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.character-body.happy .eye {
+  transform: scaleY(0.8);
+}
+
+/* Excited 状态动画 */
+.character-body.excited .character-shape {
+  animation: jump 0.4s ease-in-out infinite;
+}
+
+@keyframes jump {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1);
+  }
+}
+
+/* Eating 状态动画 */
+.character-body.eating .character-shape {
+  animation: munch 0.5s ease-in-out infinite;
+}
+
+@keyframes munch {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.9);
+  }
+}
+
+.character-body.eating .mouth {
+  animation: eating-mouth 0.4s ease-in-out infinite;
+}
+
+@keyframes eating-mouth {
+  0%, 100% {
+    height: 10px;
+    width: 15px;
+  }
+  50% {
+    height: 18px;
+    width: 25px;
+  }
+}
+
+/* Sleeping 状态动画 */
+.character-body.sleeping .character-shape {
+  animation: sleep-breathe 4s ease-in-out infinite;
+  filter: brightness(0.9);
+}
+
+@keyframes sleep-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+/* 睡眠状态的Z字符 */
+.sleep-z {
+  position: absolute;
+  top: -20px;
+  right: -10px;
+  font-size: 24px;
+  color: #a8d8ea;
+  animation: float-z 2s ease-in-out infinite;
+  opacity: 0;
+}
+
+.sleep-z:nth-child(1) {
+  animation-delay: 0s;
+  opacity: 1;
+}
+
+.sleep-z:nth-child(2) {
+  animation-delay: 0.5s;
+  top: -30px;
+  right: 0;
+}
+
+.sleep-z:nth-child(3) {
+  animation-delay: 1s;
+  top: -40px;
+  right: -20px;
+}
+
+@keyframes float-z {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-10px) rotate(10deg);
+    opacity: 0.6;
+  }
+}
+
+/* 点击反应动画 */
+.character-body.reacting {
+  animation: react 0.3s ease-out;
+}
+
+@keyframes react {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 角色名称和等级 */
+.character-info {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.character-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 5px;
+}
+
+.character-level {
+  font-size: 14px;
+  color: #999;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+  .character-shape {
+    width: 100px;
+    height: 120px;
+  }
+
+  .eyes-container {
+    top: 38px;
+    gap: 20px;
+  }
+
+  .eye {
+    width: 16px;
+    height: 22px;
+  }
+
+  .eye::before {
+    width: 6px;
+    height: 6px;
+    top: 5px;
+    left: 5px;
+  }
+
+  .eye::after {
+    width: 3px;
+    height: 3px;
+    top: 10px;
+    left: 2px;
+  }
+
+  .mouth {
+    top: 72px;
+    width: 16px;
+    height: 8px;
+  }
+
+  .blush {
+    top: 60px;
+    width: 20px;
+    height: 10px;
+  }
+
+  .blush.left {
+    left: 12px;
+  }
+
+  .blush.right {
+    right: 12px;
+  }
+
+  .character-name {
+    font-size: 16px;
+  }
+
+  .character-level {
+    font-size: 12px;
+  }
+}
+
+/* 性能优化：使用 GPU 加速 */
+.character-body,
+.character-shape,
+.eye,
+.mouth,
+.blush {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* 减少动画模式支持 */
+@media (prefers-reduced-motion: reduce) {
+  .character-shape,
+  .eye,
+  .mouth,
+  .character-body {
+    animation: none !important;
+    transition: none !important;
+  }
+}
